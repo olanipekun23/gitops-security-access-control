@@ -1,0 +1,10 @@
+kubectl patch secret argocd-secret -n argocd \
+  --type='json' \
+  -p='[
+    {
+      "op": "add",
+      "path": "/data/viewer.password",
+      "value": "TXlWaWV3ZXJQYXNzd29yZDEyMzQ="
+    }
+  ]'
+

@@ -1,0 +1,18 @@
+kubectl patch secret argocd-secret -n argocd \
+  --type='json' \
+  -p='[
+    {
+      "op": "add",
+      "path": "/data/developer.password",
+      "value": "TXlEZXZQYXNzd29yZDEyMw=="
+    }
+  ]'
+
+kubectl patch configmap argocd-cm -n argocd \
+  --type merge \
+  -p '{
+    "data": {
+      "policy.csv": "p, role:developer, applications, get, *, allow\np, role:developer, applications, sync, *, allow\ng, developer, role:developer"
+    }
+  }'
+
